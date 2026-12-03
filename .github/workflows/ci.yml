@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  dag-tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 14 Task-DAG unit tests
+        run: python -m unittest discover -s ./02-task-dag-kit -v
+      - name: Validate all bundled example DAGs
+        run: |
+          python ./02-task-dag-kit/validate_dag.py ./02-task-dag-kit/refactor_dag.json
+          python ./02-task-dag-kit/validate_dag.py ./02-task-dag-kit/test_fix_dag.json
+          python ./02-task-dag-kit/validate_dag.py ./02-task-dag-kit/doc_sync_dag.json

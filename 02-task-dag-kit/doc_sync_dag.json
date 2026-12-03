@@ -1,0 +1,47 @@
+{
+  "dag_id": "release-doc-sync-v2",
+  "description": "Synchronize CLI reference, migration notes, and changelog across independent documentation files before final link check.",
+  "max_wip": 3,
+  "tasks": [
+    {
+      "id": "DOC-CLI-FLAGS",
+      "title": "Regenerate CLI command reference from live --help output",
+      "stage": "PENDING",
+      "priority": "P1",
+      "depends_on": [],
+      "ownership": ["docs/reference/cli.md"],
+      "verify_cmd": "python3 scripts/check_cli_docs.py docs/reference/cli.md",
+      "max_turns": 12
+    },
+    {
+      "id": "DOC-MIGRATION",
+      "title": "Write breaking-change migration notes for v2 config format",
+      "stage": "PENDING",
+      "priority": "P1",
+      "depends_on": [],
+      "ownership": ["docs/guides/migration-v2.md"],
+      "verify_cmd": "python3 scripts/check_markdown_links.py docs/guides/migration-v2.md",
+      "max_turns": 15
+    },
+    {
+      "id": "DOC-EXAMPLES",
+      "title": "Update runnable quickstart snippets to match v2 flags",
+      "stage": "PENDING",
+      "priority": "P2",
+      "depends_on": [],
+      "ownership": ["examples/quickstart/"],
+      "verify_cmd": "bash examples/quickstart/smoke_test.sh",
+      "max_turns": 15
+    },
+    {
+      "id": "DOC-CHANGELOG-INDEX",
+      "title": "Update CHANGELOG.md and root README index after sub-docs land",
+      "stage": "PENDING",
+      "priority": "P0",
+      "depends_on": ["DOC-CLI-FLAGS", "DOC-MIGRATION", "DOC-EXAMPLES"],
+      "ownership": ["CHANGELOG.md", "README.md"],
+      "verify_cmd": "python3 scripts/check_markdown_links.py README.md CHANGELOG.md",
+      "max_turns": 10
+    }
+  ]
+}

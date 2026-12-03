@@ -1,0 +1,47 @@
+{
+  "dag_id": "ci-failure-triage-and-fix",
+  "description": "Isolate and fix two independent CI test failures plus a flaky clock fixture without worker collisions.",
+  "max_wip": 3,
+  "tasks": [
+    {
+      "id": "FIX-NEG-ZERO",
+      "title": "Normalize -0.00 formatting in half_even_split_negative_zero",
+      "stage": "IN_PROGRESS",
+      "priority": "P0",
+      "depends_on": [],
+      "ownership": ["crates/ledger-core/src/rounding.rs"],
+      "verify_cmd": "cargo test -p ledger-core half_even_split_negative_zero",
+      "max_turns": 15
+    },
+    {
+      "id": "FIX-BATCH-RETRY",
+      "title": "Deduplicate batch fee charge by idempotency_key on retry",
+      "stage": "PENDING",
+      "priority": "P0",
+      "depends_on": [],
+      "ownership": ["crates/ledger-core/src/settlement.rs"],
+      "verify_cmd": "cargo test -p ledger-core idempotent_retry_preserves_batch_fee",
+      "max_turns": 20
+    },
+    {
+      "id": "FIX-CLOCK-FIXTURE",
+      "title": "Inject deterministic MockClock into window boundary tests",
+      "stage": "PENDING",
+      "priority": "P2",
+      "depends_on": [],
+      "ownership": ["crates/ledger-core/src/window.rs", "crates/ledger-core/tests/clock_support.rs"],
+      "verify_cmd": "cargo test -p ledger-core window::",
+      "max_turns": 15
+    },
+    {
+      "id": "VERIFY-CI-SUITE",
+      "title": "Run full workspace test suite and confirm zero regressions",
+      "stage": "PENDING",
+      "priority": "P0",
+      "depends_on": ["FIX-NEG-ZERO", "FIX-BATCH-RETRY", "FIX-CLOCK-FIXTURE"],
+      "ownership": ["crates/ledger-core/tests/integration_smoke.rs"],
+      "verify_cmd": "cargo test --workspace -- --nocapture",
+      "max_turns": 10
+    }
+  ]
+}

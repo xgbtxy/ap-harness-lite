@@ -1,0 +1,63 @@
+{
+  "dag_id": "refactor-ledger-modules",
+  "description": "Split monolithic billing service into isolated rounding, settlement, and HTTP adapter modules with disjoint parallel ownership.",
+  "max_wip": 3,
+  "tasks": [
+    {
+      "id": "T1-EXTRACT-TYPES",
+      "title": "Define shared Money and BatchId value types",
+      "stage": "DONE",
+      "priority": "P0",
+      "depends_on": [],
+      "ownership": ["crates/ledger-core/src/types.rs"],
+      "verify_cmd": "cargo test -p ledger-core types::",
+      "max_turns": 15
+    },
+    {
+      "id": "T2-ROUNDING-MOD",
+      "title": "Move half-even rounding logic into dedicated module",
+      "stage": "IN_PROGRESS",
+      "priority": "P0",
+      "depends_on": ["T1-EXTRACT-TYPES"],
+      "ownership": [
+        "crates/ledger-core/src/rounding.rs",
+        "crates/ledger-core/tests/rounding_prop.rs"
+      ],
+      "verify_cmd": "cargo test -p ledger-core rounding",
+      "max_turns": 25
+    },
+    {
+      "id": "T3-SETTLEMENT-MOD",
+      "title": "Move idempotent batch settlement into dedicated module",
+      "stage": "IN_PROGRESS",
+      "priority": "P1",
+      "depends_on": ["T1-EXTRACT-TYPES"],
+      "ownership": [
+        "crates/ledger-core/src/settlement.rs",
+        "crates/ledger-core/tests/settlement_idempotency.rs"
+      ],
+      "verify_cmd": "cargo test -p ledger-core settlement",
+      "max_turns": 25
+    },
+    {
+      "id": "T4-HTTP-ADAPTER",
+      "title": "Update HTTP route handlers to call typed Money responses",
+      "stage": "PENDING",
+      "priority": "P1",
+      "depends_on": ["T1-EXTRACT-TYPES"],
+      "ownership": ["crates/ledger-http/src/routes/"],
+      "verify_cmd": "cargo test -p ledger-http",
+      "max_turns": 20
+    },
+    {
+      "id": "T5-WIRE-LIB-ROOT",
+      "title": "Re-export new modules from lib.rs and run full workspace check",
+      "stage": "PENDING",
+      "priority": "P0",
+      "depends_on": ["T2-ROUNDING-MOD", "T3-SETTLEMENT-MOD", "T4-HTTP-ADAPTER"],
+      "ownership": ["crates/ledger-core/src/lib.rs", "Cargo.toml"],
+      "verify_cmd": "cargo test --workspace",
+      "max_turns": 15
+    }
+  ]
+}
