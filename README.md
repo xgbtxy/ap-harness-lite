@@ -46,13 +46,17 @@ See [`01-sieve-recipes/RECIPES.md`](./01-sieve-recipes/RECIPES.md) and [`04-repr
 
 ## Links & Short Demos
 
+- Interactive Estimator & `ap sieve` Playground: [xgbtxy.github.io](https://xgbtxy.github.io/)
+- Engineering Essay (*Deterministic Tool Substrates*): [xgbtxy.github.io/essays/deterministic-harness.html](https://xgbtxy.github.io/essays/deterministic-harness.html)
 - Repository: [github.com/xgbtxy/ap](https://github.com/xgbtxy/ap)
 - Release `v2.93.0`: [github.com/xgbtxy/ap/releases/tag/v2.93.0](https://github.com/xgbtxy/ap/releases/tag/v2.93.0)
-- Short 1080p YouTube walkthroughs (~100s each):
+- Short 1080p YouTube walkthroughs ([full playlist](https://www.youtube.com/playlist?list=PLBVbhUxEeai4), ~100s each):
   - Ep 1 — `xgbtxy/ap` overview: [youtube.com/watch?v=Hp-pmbqBHZ4](https://www.youtube.com/watch?v=Hp-pmbqBHZ4)
   - Ep 2 — RFC 8995 erratum & zero-FP workflow: [youtube.com/watch?v=Sax9i5ll4O8](https://www.youtube.com/watch?v=Sax9i5ll4O8)
   - Ep 3 — 4 deterministic Rust harness primitives: [youtube.com/watch?v=aOlWouYOrjU](https://www.youtube.com/watch?v=aOlWouYOrjU)
   - Ep 4 — `ap v2.93.0` benchmarks & file-lease shield: [youtube.com/watch?v=6-McvfAbmyo](https://www.youtube.com/watch?v=6-McvfAbmyo)
   - Ep 5 — 4 pure-Rust multi-agent architecture patterns: [youtube.com/watch?v=is67AvDaPtA](https://www.youtube.com/watch?v=is67AvDaPtA)
 
-Licensed under [MIT](./LICENSE). Feedback, bug reports, and edge-case logs are welcome in [GitHub Issues](https://github.com/xgbtxy/ap/issues).
+## Support
+
+Licensed under [MIT](./LICENSE) and always free. If this kit saved you agent tokens or setup hours, voluntary tips (USDC / USDT on BNB Smart Chain BEP20) are welcome at [xgbtxy.github.io/tip.html](https://xgbtxy.github.io/tip.html)—a star or an issue with edge-case logs is just as appreciated. Open to small contract work on deterministic agent tooling via [GitHub Issues](https://github.com/xgbtxy/ap/issues).
