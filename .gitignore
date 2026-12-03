@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.zip
+SHA256SUMS.txt
+.pytest_cache/
+.DS_Store

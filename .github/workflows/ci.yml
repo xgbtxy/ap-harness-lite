@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 jobs:
-  dag-tests:
+  lite-kit-tests:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -14,10 +14,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run 14 Task-DAG unit tests
+      - name: Run 14 Task-DAG unit tests (Module 02)
         run: python -m unittest discover -s ./02-task-dag-kit -v
-      - name: Validate all bundled example DAGs
+      - name: Validate all bundled example DAGs (Module 02)
         run: |
           python ./02-task-dag-kit/validate_dag.py ./02-task-dag-kit/refactor_dag.json
           python ./02-task-dag-kit/validate_dag.py ./02-task-dag-kit/test_fix_dag.json
           python ./02-task-dag-kit/validate_dag.py ./02-task-dag-kit/doc_sync_dag.json
+      - name: Run 10 Offline Token-Audit unit tests (Module 05)
+        run: python -m unittest discover -s ./05-offline-token-audit -v
+      - name: Smoke-test zero-install Offline Token-Audit CLI (Module 05)
+        run: |
+          python ./05-offline-token-audit/audit_tokens.py
+          python ./05-offline-token-audit/audit_tokens.py --json
